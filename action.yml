@@ -1,0 +1,51 @@
+name: 'PW Report — Playwright Report Upload'
+description: 'Upload Playwright HTML test reports to pw-saas for permanent hosting and GitHub PR integration.'
+author: 'pw-saas'
+
+branding:
+  icon: 'zap'
+  color: 'blue'
+
+inputs:
+  api-url:
+    description: 'Base URL of the pw-saas API (default: https://app.pwreport.dev)'
+    required: false
+    default: 'https://app.pwreport.dev'
+
+  report-path:
+    description: 'Path to the Playwright HTML report directory or zip file'
+    required: false
+    default: 'playwright-report'
+
+  visibility:
+    description: 'Report visibility: public or private (paid plans only)'
+    required: false
+    default: 'public'
+
+  working-directory:
+    description: 'Working directory for finding the report'
+    required: false
+    default: '.'
+
+  merge-reports:
+    description: 'If true and report-path is a directory of blob reports, run playwright merge-reports first'
+    required: false
+    default: 'false'
+
+  blob-reports-path:
+    description: 'Path to blob reports directory (used when merge-reports is true)'
+    required: false
+    default: 'all-blob-reports'
+
+outputs:
+  report-url:
+    description: 'URL of the hosted Playwright report'
+    value: ${{ steps.upload.outputs.report-url }}
+
+  report-id:
+    description: 'Internal report ID'
+    value: ${{ steps.upload.outputs.report-id }}
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
